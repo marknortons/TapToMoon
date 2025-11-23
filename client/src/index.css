@@ -28,12 +28,12 @@
   --popover-border: 240 6% 86%;
   --primary: 262 83% 58%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 240 8% 86%;
-  --secondary-foreground: 240 6% 10%;
+  --secondary: 280 70% 55%;
+  --secondary-foreground: 0 0% 100%;
   --muted: 240 8% 90%;
   --muted-foreground: 240 5% 35%;
-  --accent: 240 10% 88%;
-  --accent-foreground: 240 6% 10%;
+  --accent: 190 95% 50%;
+  --accent-foreground: 0 0% 100%;
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 98%;
   --input: 240 6% 82%;
@@ -43,7 +43,8 @@
   --chart-3: 340 75% 55%;
   --chart-4: 30 80% 55%;
   --chart-5: 160 60% 45%;
-  --font-sans: Open Sans, sans-serif;
+  --font-sans: Inter, sans-serif;
+  --font-gaming: Rajdhani, sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: Menlo, monospace;
   --radius: .5rem;
@@ -112,12 +113,12 @@
   --popover-border: 240 6% 18%;
   --primary: 262 83% 58%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 240 8% 18%;
-  --secondary-foreground: 240 5% 96%;
+  --secondary: 280 70% 55%;
+  --secondary-foreground: 0 0% 100%;
   --muted: 240 8% 16%;
   --muted-foreground: 240 5% 65%;
-  --accent: 240 10% 15%;
-  --accent-foreground: 240 5% 96%;
+  --accent: 190 95% 50%;
+  --accent-foreground: 0 0% 100%;
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 98%;
   --input: 240 6% 24%;
@@ -127,6 +128,9 @@
   --chart-3: 340 75% 70%;
   --chart-4: 30 80% 70%;
   --chart-5: 160 60% 65%;
+  --success: 142 76% 36%;
+  --warning: 38 92% 50%;
+  --info: 199 89% 48%;
   --shadow-2xs: 0px 2px 0px 0px hsl(240 5% 96% / 0.00);
   --shadow-xs: 0px 2px 0px 0px hsl(240 5% 96% / 0.00);
   --shadow-sm: 0px 2px 0px 0px hsl(240 5% 96% / 0.00), 0px 1px 2px -1px hsl(240 5% 96% / 0.00);
@@ -284,5 +288,60 @@
   .border.active-elevate-2:not(.no-active-interaction-elevate)::after,
   .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
     inset: -1px;
+  }
+
+  .tap-pulse {
+    animation: tapPulse 0.3s ease-out;
+  }
+
+  @keyframes tapPulse {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(0.95);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .glow-effect {
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .coin-spin {
+    animation: coinSpin 3s linear infinite;
+  }
+
+  @keyframes coinSpin {
+    0% {
+      transform: rotateY(0deg);
+    }
+    100% {
+      transform: rotateY(360deg);
+    }
   }
 }
