@@ -1,0 +1,68 @@
+# プロジェクト名: TapToMoon (NOTCOIN / Hamster Kombat 完全克隆 + 2025年最新課金システム)
+
+Replitで以下の仕様通りのTelegramミニアプリをフルスタックで作成してください。
+使用技術スタック: Next.js 14 (App Router) + TypeScript + TailwindCSS + TON Connect v2 + tonweb + Telegram WebApp API
+
+## 必須機能一覧（全部実装必須）
+
+### 1. 基本タップ機能
+- 中央にアニメーション付きコイン（Lottie or Framer Motion）
+- 1タップ = 1ポイント（初期値）
+- エナジーシステム: 上限1000、1秒ごとに6回復
+- Multitap（最大20）、Energy Limit、Recharging Speed レベルアップ可能
+
+### 2. ブーストショップ（最重要課金ポイント）
+以下の全アイテムをTONで即購入可能（1タップ決済）
+- Full Energy Charge ×1 → 0.05 TON
+- Energy Limit +100% (24h) → 0.25 TON
+- Multitap ×10 (24h) → 0.6 TON
+- Turbo Mining 50× (12h) → 1.5 TON
+- Auto Tap Bot 8h → 0.3 TON
+- Lucky Charm Tier 1～5 (NFT Drop確率 +30%～+300% 永久) → 0.3 / 0.7 / 1.5 / 4 / 10 TON
+- Guaranteed Rare NFT Ticket → 3.5 TON
+- All-in-One Accelerator Pack (50x 24h + Tier5 + 10×Full Charge) → 4.9 TON
+
+### 3. 友達招待システム（最強バージョンを完全実装）
+- 招待リンク自動生成（Telegram WebApp initData使用）
+- 招待報酬:
+  - 被招待者の全ポイント獲得の25%を招待者に永久ボーナス
+  - 招待者が課金 → その20%をTONで即時キャッシュバック（TON Transfer JETTON使用）
+  - 5人招待 → Rare Drop確率 +100%
+  - 20人招待 → Epic NFT 100%確定
+  - 50人招待 → Legendary NFT + Kingバッジ
+
+### 4. NFT Dropシステム
+- 24時間ごとに1回無料ドロップ可能
+- 基本確率: Common 80% / Rare 15% / Epic 4.9% / Legendary 0.1%
+- Lucky Charm購入で最大300%加算
+- Guaranteedチケット使用で100%上位レア確定
+
+### 5. 決済システム（1タップで即完了）
+- TON Connect Wallet接続（Tonkeeper / Tonhub対応）
+- 購入ボタン押下 → 即TON Transfer（Jetton使用推奨）
+- 購入後即反映 + 派手な演出（Confetti + 確率上昇アニメ）
+
+### 6. その他必須ページ
+- Boostショップ（上記全アイテム）
+- Friends招待ランキング（リアルタイム）
+- Profile（招待数・総獲得ポイント・NFTコレクション）
+- Daily Combo（3枚カード選んで+5Mポイント）
+- 24h限定セールタイマー（FOMO演出）
+
+### 7. バックエンド（必須）
+- Supabase or Firebase Realtime Database使用
+- ユーザー認証 = Telegram initDataUnsafe.user.id
+- 全ポイント・レベル・購入履歴・招待関係をリアルタイム保存
+
+### 8. デプロイ設定
+- Replitで即デプロイ可能に
+- Telegram Bot @BotFatherで作成 → WebApp URLを設定
+- TON Mainnet対応（Testnet切り替えスイッチも付けて）
+
+### 9. デザイン参考
+- Hamster Kombat + Blum + Catizenのいいとこ取り
+- ダークモード基調 + 派手なグラデーション
+
+これら全てを最初から完璧に実装してください。
+特に「1タップ課金」と「招待20%キックバック」が最重要です。
+完成したら「Play」ボタンで即Telegramから遊べる状態にしてください。
